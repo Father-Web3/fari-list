@@ -20,4 +20,4 @@ body:
     id: blocker
     attributes:
       label: ბლოკერი და ბრაუზერი / Blocker and browser
-      placeholder: uBlock Origin, Firefox
+      placeholder: Fari Guard, Firefox

@@ -1,19 +1,30 @@
 # 🇬🇪 Fari List · ქართული ფილტრი
 
-ფილტრების სია ქართული საიტებისთვის: ბლოკავს რეკლამას, ვიდეორეკლამას ფილმის წინ, pop-up ფანჯრებს, ტრეკერებს და თაღლითურ საიტებს. მუშაობს uBlock Origin-ში, AdGuard-ში, Adblock Plus-ში, Brave-ში და სხვა ბლოკერებში.
+ფილტრების სია ქართული საიტებისთვის: ბლოკავს რეკლამას, ვიდეორეკლამას ფილმის წინ, pop-up ფანჯრებს, ტრეკერებს და თაღლითურ საიტებს. მუშაობს **[Fari Guard](https://github.com/Father-Web3/FariGuard)**-ში, uBlock Origin-ში, AdGuard-ში, Adblock Plus-ში, Brave-ში და სხვა ბლოკერებში.
 
-Fari (ფარი) means shield. This is a filter list for Georgian websites, from the maker of [Fari Guard](https://github.com/Father-Web3/FariGuard). It blocks ads, video ads before films, pop-ups, trackers and scam sites, and works in uBlock Origin, AdGuard, Adblock Plus, Brave and other blockers.
+A filter list for Georgian websites. It blocks ads, video ads before films, pop-ups, trackers and scam sites. It works in **[Fari Guard](https://github.com/Father-Web3/FariGuard)**, uBlock Origin, AdGuard, Adblock Plus, Brave and other blockers.
+
+> 🛡️ **Fari List-ს და [Fari Guard](https://github.com/Father-Web3/FariGuard)-ს ერთი ავტორი ჰყავს.** Fari Guard არის რეკლამის ბლოკერი Firefox-ისთვის, Chrome-ისთვის და Edge-ისთვის. [დააყენეთ აქედან](https://github.com/Father-Web3/FariGuard#install).
+>
+> **Fari List and [Fari Guard](https://github.com/Father-Web3/FariGuard) have the same author.** Fari Guard is an ad blocker for Firefox, Chrome and Edge. [Install it here](https://github.com/Father-Web3/FariGuard#install).
 
 ## დამატება · Add it
 
-**[დაამატე ბლოკერში · Subscribe](https://subscribe.adblockplus.org/?location=https%3A%2F%2Fraw.githubusercontent.com%2FFather-Web3%2Ffari-list%2Fmain%2Ffari-list.txt&title=Fari%20List)**
-
-თუ ბმული არ მუშაობს, ჩასვით ეს მისამართი ბლოკერის პარამეტრებში (uBlock Origin: *Filter lists → Import*).
-If the link does nothing, paste this address into your blocker's settings (uBlock Origin: *Filter lists → Import*).
+**1.** დააკოპირეთ ეს მისამართი · Copy this address:
 
 ```
 https://raw.githubusercontent.com/Father-Web3/fari-list/main/fari-list.txt
 ```
+
+**2.** ჩასვით თქვენს ბლოკერში · Paste it into your blocker:
+
+| ბლოკერი · Blocker | სად · Where |
+|---|---|
+| **[Fari Guard](https://github.com/Father-Web3/FariGuard)** | Settings → Filter lists → **Add a list by link** → Add list |
+| uBlock Origin | Dashboard → Filter lists → Import → Apply changes |
+| AdGuard | Settings → Filters → Custom → Add custom filter |
+| Adblock Plus | Settings → Advanced → Add a new filter list via URL |
+| Brave | `brave://settings/shields/filters` → Add custom filter lists |
 
 EasyList და EasyPrivacy ჩართული დატოვეთ. ეს სია მხოლოდ იმას ამატებს, რაც მათ აკლიათ.
 Keep EasyList and EasyPrivacy on. This list only adds what they miss.
