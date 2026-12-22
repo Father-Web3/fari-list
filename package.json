@@ -1,0 +1,14 @@
+{
+  "name": "fari-list",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "lint": "aglint fari-list.txt",
+    "test": "node tests/check.mjs"
+  },
+  "devDependencies": {
+    "@adguard/aglint": "3.0.3",
+    "@gorhill/ubo-core": "0.1.30"
+  }
+}

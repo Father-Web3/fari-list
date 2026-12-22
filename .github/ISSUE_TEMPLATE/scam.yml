@@ -1,0 +1,24 @@
+name: თაღლითური საიტი / Scam site
+description: ყალბი ბანკი, ფოსტა, მაღაზია ან ვირუსი / A fake bank, post office or shop, or malware
+labels: [scam]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        არ ჩაწეროთ პაროლი, ბარათის ნომერი ან პირადი მონაცემები. აქ დაწერილს ყველა ხედავს.
+        Do not write passwords, card numbers or personal data. Everyone can read what you post here.
+  - type: input
+    id: address
+    attributes:
+      label: საიტის მისამართი / Site address
+      description: ბმული რომ არ გამოვიდეს, წერტილი ფრჩხილებში ჩასვით / Put the dot in brackets so it is not a link
+      placeholder: gpost-ge[.]ink
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ვის ბაძავს და სად ნახეთ? / Who does it copy, and where did you see it?
+      placeholder: SMS, Facebook
+    validations:
+      required: true

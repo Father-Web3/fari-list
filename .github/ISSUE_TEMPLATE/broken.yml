@@ -1,0 +1,18 @@
+name: საიტი აღარ მუშაობს / Site broken
+description: სიამ საიტზე რაღაც გააფუჭა / The list broke something on a site
+labels: [broken]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: გვერდის მისამართი / Page address
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: რა აღარ მუშაობს? / What stopped working?
+      description: გამორთეთ ეს სია და შეამოწმეთ, გასწორდა თუ არა / Turn this list off and check that it helps
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: რეკლამა არ დაიბლოკა / Ad not blocked
+description: საიტზე რეკლამა ან pop-up მაინც ჩანს / An ad or pop-up still shows
+labels: [ad]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: გვერდის მისამართი / Page address
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: რა ჩანს და სად? / What shows, and where?
+      description: სურათიც ჩააგდეთ, თუ შეგიძლიათ / Add a screenshot if you can
+    validations:
+      required: true
+  - type: input
+    id: blocker
+    attributes:
+      label: ბლოკერი და ბრაუზერი / Blocker and browser
+      placeholder: uBlock Origin, Firefox
