@@ -2,17 +2,28 @@
 // fari-list.txt, and lines.test.mjs on changed copies of it.
 
 // Sites with so many visitors that a filter for the whole of one is a mistake.
+// The last two rows are where people sign in to them, when that is an address
+// of its own.
 // Fari Guard ignores them in the scam section too (wellKnown in its feeds.js).
 const wellKnown = ['google.com', 'google.ge', 'youtube.com', 'facebook.com', 'instagram.com', 'whatsapp.com', 'x.com', 'tiktok.com', 'linkedin.com',
   'microsoft.com', 'live.com', 'apple.com', 'icloud.com', 'amazon.com', 'paypal.com', 'yahoo.com', 'wikipedia.org', 'github.com', 'mozilla.org', 'telegram.org',
-  'gov.ge', 'gpost.ge', 'bankofgeorgia.ge', 'tbcbank.ge', 'libertybank.ge'];
+  'gov.ge', 'gpost.ge', 'bankofgeorgia.ge', 'tbcbank.ge', 'libertybank.ge',
+  'accounts.google.com', 'accounts.youtube.com', 'login.live.com', 'login.microsoftonline.com', 'account.apple.com', 'appleid.apple.com', 'idmsa.apple.com',
+  'login.yahoo.com', 'web.whatsapp.com', 'web.telegram.org', 'ibank.bog.ge', 'account.bog.ge', 'tbconline.ge'];
 // Endings under which anybody can have a site: every one in .ge, and the
 // larger free hosts. Fari Guard knows all of them, from the Public Suffix List.
 const endings = new Set(['com.ge', 'cyb.ge', 'edu.ge', 'gov.ge', 'llc.ge', 'net.ge', 'online.ge', 'org.ge', 'pvt.ge', 'school.ge', 'tnx.ge', 'ddns.ge',
   'github.io', 'gitlab.io', 'pages.dev', 'workers.dev', 'web.app', 'firebaseapp.com', 'netlify.app', 'vercel.app', 'herokuapp.com', 'blogspot.com',
   'weebly.com', 'wixsite.com', 'wordpress.com', 'co.uk', 'com.tr', 'com.ru']);
+// www. and m. are the same site.
 const tooBroad = host => endings.has(host) || host.endsWith('.gov.ge') ||
-  wellKnown.some(site => site === host || site.endsWith('.' + host));
+  wellKnown.some(site => site === host.replace(/^(?:www|m)\./, '') || site.endsWith('.' + host));
+// The host that a filter blocks as a whole, on every page or on all but a few.
+function wholeHost(rule) {
+  const [, host, options = ''] = /^\|\|([a-z\d.-]+?)\.?[\^/|*]*(?:\$(.*))?$/i.exec(rule) ?? [];
+  const pages = /(?:^|,)domain=([^,]*)/.exec(options)?.[1].split('|');
+  return pages?.some(page => !page.startsWith('~')) ? undefined : host?.toLowerCase();
+}
 // How many scam sites one change may add.
 const MOST = 20;
 
@@ -47,7 +58,10 @@ export function checkLines(list, before = '', now = Date.now()) {
     if (seen.has(rule)) problems.push(`duplicate: ${rule}`);
     seen.add(rule);
     if (/\s$/.test(rule)) problems.push(`trailing space: ${rule}`);
-    if (/:has-text\(|:upward\(|##\+js\(|#\$#|\$\$/.test(rule)) problems.push(`only works in some blockers: ${rule}`);
+    if (/:has-text\(|:upward\(|#@?#\+js\(|#\$#|\$\$/.test(rule)) problems.push(`only works in some blockers: ${rule}`);
+    const host = wholeHost(rule);
+    // A top-level ending such as ge has no dot.
+    if (host && (tooBroad(host) || !host.includes('.'))) problems.push(`blocks far more than ads: ${rule}`);
   }
 
   // $document stops visits to a whole site, so it has a place and a form.

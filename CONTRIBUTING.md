@@ -24,7 +24,7 @@ Put it in the scam section, with two lines:
 ||fake-bank.example^$document
 ```
 
-The first blocks its files, and the second stops visits. Name the exact address of the scam. A whole ending such as `com.ge`, a site of the Georgian government or a very well-known site is refused, and so are more than 20 new scam sites in one change. `$document` and `$all` have no other use in this list.
+The first blocks its files, and the second stops visits. Name the exact address of the scam. A whole ending such as `com.ge`, a site of the Georgian government or a very well-known site is refused, and so are more than 20 new scam sites in one change. `$document` and `$all` have no other use in this list. A filter that blocks a whole ending or a whole very well-known site, such as `||google.com^`, is refused everywhere, unless `$domain=` names the pages it is for.
 
 ## What stays out
 
