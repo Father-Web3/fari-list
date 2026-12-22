@@ -5,7 +5,7 @@
   "license": "GPL-3.0-only",
   "scripts": {
     "lint": "aglint fari-list.txt",
-    "test": "node tests/check.mjs"
+    "test": "node --test tests/lines.test.mjs && node tests/check.mjs"
   },
   "devDependencies": {
     "@adguard/aglint": "3.0.3",

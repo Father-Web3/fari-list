@@ -5,7 +5,7 @@
 3. **Use plain syntax.** No `##+js()`, `:has-text()` or `:upward()`, so the rule works in every blocker.
 4. **Add the address to `tests/requests.json`.** Put the ad under `block`. If the rule comes close to something people need, such as the film or the player, put that under `allow`.
 5. **Play the film.** For video ads, check that the film still starts with the ad blocked.
-6. Update `! Version:` and `! Last modified:` at the top of `fari-list.txt`.
+6. **Update the version at the top of `fari-list.txt`.** `! Version:` is today's date and a number: `2026.12.22.3` is the third version of 22 December 2026. It has to go up whenever the filters change, never down, and must not be ahead of today. `! Last modified:` is the same day, as in `22 Dec 2026`. To undo a change, put the old filters back under a new, higher version.
 
 Run the checks:
 
@@ -14,6 +14,17 @@ npm ci --ignore-scripts
 npm run lint
 npm test
 ```
+
+## Adding a scam site
+
+Put it in the scam section, with two lines:
+
+```
+||fake-bank.example^
+||fake-bank.example^$document
+```
+
+The first blocks its files, and the second stops visits. Name the exact address of the scam. A whole ending such as `com.ge`, a site of the Georgian government or a very well-known site is refused, and so are more than 20 new scam sites in one change. `$document` and `$all` have no other use in this list.
 
 ## What stays out
 
