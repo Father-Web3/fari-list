@@ -2,24 +2,18 @@
 // Usage: node tests/check.mjs [folder holding easylist.txt and easyprivacy.txt]
 import { readFileSync, existsSync } from 'node:fs';
 import { StaticNetFilteringEngine } from '@gorhill/ubo-core';
+import { checkLines, rulesIn } from './lines.mjs';
 
 const root = new URL('..', import.meta.url);
 const list = readFileSync(new URL('fari-list.txt', root), 'utf8');
 const { block, allow } = JSON.parse(readFileSync(new URL('tests/requests.json', root), 'utf8'));
 const problems = [];
 
-// 1. The file itself: header, duplicates, and filters every blocker can read.
-const lines = list.split('\n');
-for (const key of ['Title', 'Version', 'Expires', 'Homepage', 'Licence'])
-  if (!lines.some(l => l.startsWith(`! ${key}: `))) problems.push(`header has no "${key}" line`);
-const rules = lines.filter(l => l && !l.startsWith('!') && !l.startsWith('['));
-const seen = new Set();
-for (const rule of rules) {
-  if (seen.has(rule)) problems.push(`duplicate: ${rule}`);
-  seen.add(rule);
-  if (/\s$/.test(rule)) problems.push(`trailing space: ${rule}`);
-  if (/:has-text\(|:upward\(|##\+js\(|#\$#|\$\$/.test(rule)) problems.push(`only works in some blockers: ${rule}`);
-}
+// 1. The file itself: header, version and the form of each filter. BEFORE_LIST
+// names a copy of the list from before a change, to compare with.
+const before = process.env.BEFORE_LIST ? readFileSync(process.env.BEFORE_LIST, 'utf8') : '';
+const rules = rulesIn(list);
+problems.push(...checkLines(list, before));
 
 // 2. The requests.
 const snfe = await StaticNetFilteringEngine.create();
@@ -35,7 +29,7 @@ const base = await Promise.all(['easylist', 'easyprivacy'].map(async name => ({ 
 const ours = { name: 'fari-list', raw: list };
 
 await snfe.useLists(base);
-const before = block.filter(r => match(r) === 1).length;
+const without = block.filter(r => match(r) === 1).length;
 
 await snfe.useLists([...base, ours]);
 for (const r of block) if (match(r) !== 1) problems.push(`not blocked: ${r[1]} ${r[0]} on ${r[2]}`);
@@ -48,7 +42,7 @@ await snfe.useLists([ours]);
 for (const r of allow) if (match(r) === 1) problems.push(`must not be blocked: ${r[1]} ${r[0]} (${snfe.toLogData().raw})`);
 
 console.log(`${rules.length} filters`);
-console.log(`${block.length} ad, tracker and scam requests: EasyList + EasyPrivacy block ${before}, with this list ${block.filter(r => !problems.some(p => p.startsWith('not blocked') && p.includes(r[0]))).length}`);
+console.log(`${block.length} ad, tracker and scam requests: EasyList + EasyPrivacy block ${without}, with this list ${block.filter(r => !problems.some(p => p.startsWith('not blocked') && p.includes(r[0]))).length}`);
 console.log(`${allow.length} films, players and pages that must keep working`);
 for (const p of problems) console.error('✖ ' + p);
 process.exit(problems.length ? 1 : 0);
