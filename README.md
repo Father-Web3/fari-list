@@ -10,6 +10,9 @@ A filter list for Georgian websites. It blocks ads, video ads before films, pop-
 
 ## დამატება · Add it
 
+**[Fari Guard](https://github.com/Father-Web3/FariGuard)**-ში ეს სია უკვე ჩაშენებულია და ჩართულია, არაფრის დამატება არ გჭირდებათ. სხვა ბლოკერებში დაამატეთ ასე:
+It is already built into **[Fari Guard](https://github.com/Father-Web3/FariGuard)** and on, so there is nothing to add. In other blockers, add it like this:
+
 **1.** დააკოპირეთ ეს მისამართი · Copy this address:
 
 ```
@@ -20,7 +23,6 @@ https://raw.githubusercontent.com/Father-Web3/fari-list/main/fari-list.txt
 
 | ბლოკერი · Blocker | სად · Where |
 |---|---|
-| **[Fari Guard](https://github.com/Father-Web3/FariGuard)** | Settings → Filter lists → **Add a list by link** → Add list |
 | uBlock Origin | Dashboard → Filter lists → Import → Apply changes |
 | AdGuard | Settings → Filters → Custom → Add custom filter |
 | Adblock Plus | Settings → Advanced → Add a new filter list via URL |
