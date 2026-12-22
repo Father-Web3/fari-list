@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.22.2
+! Version: 2026.12.22.3
 ! Last modified: 22 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
@@ -26,6 +26,18 @@
 ||static-cdn.xyz^$third-party
 !
 ! ==================== 2. Ads on ordinary sites ====================
+! ----- every .ge site: ad boxes and files with "reklama" in the name -----
+ge##[aria-label="რეკლამა"]
+ge##[data-advertisement-id]
+ge##.banner-reklama
+ge##.reklama-banner
+ge##.reklama-block
+ge##.reklamis-bloki
+ge##[class^="reklama-"]:not(body)
+ge##[id^="reklama_"]:not(body)
+/reklama/ads.js$script,domain=ge
+/reklama/banners/*$image,domain=ge
+/reklama/popup/*$popup,domain=ge
 ! Empty AdOcean boxes left behind once the ad is blocked
 ##[id^="adoceanadvertlinege"]
 ##[id^="adoceanport80ge"]

@@ -17,7 +17,7 @@ npm test
 
 ## What stays out
 
-- **Shared movie players** such as `stravers.live` and `vidsrc`. Some films only play through them.
+- **Movie players**, even backup ones, such as `stravers.live`, `vsembed.ru` and `vidsrc`. On chaujeqi.net, for example, `stravers.live` is the Russian version of the film. Block the ad inside the player instead.
 - **Hacked but real businesses.** Big threat feeds list dozens of `.ge` addresses, and many are ordinary businesses. Only sites that pretend to be someone else belong in the scam section.
 - **Cookie, age and security notices.**
 
