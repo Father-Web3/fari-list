@@ -43,13 +43,23 @@ test('the version goes up when the filters change, and never down', () => {
 });
 
 test('$document is for one scam site, in its section, next to its own filter', () => {
-  for (const host of ['google.com', 'gov.ge', 'my.gov.ge', 'com.ge', 'facebook.com', 'github.io', 'bankofgeorgia.ge']) no(/far more than one scam site/, list + scam(host));
+  for (const host of ['google.com', 'gov.ge', 'my.gov.ge', 'com.ge', 'facebook.com', 'github.io', 'bankofgeorgia.ge',
+    'www.google.com', 'm.facebook.com', 'www.tbcbank.ge', 'accounts.google.com', 'ibank.bog.ge', 'www.gov.ge']) no(/far more than one scam site/, list + scam(host));
+  ok(list + scam('www.fake-bank.example'));
   ok(list + scam('fake-bank.com.ge') + scam('fake-login.github.io'));
   no(/needs \|\|fake\.example\^/, list + '||fake.example^$document\n');
   no(/write it as/, list + '||fake.example^$document,third-party\n');
   no(/write it as/, list + '||fake.example^$all\n');
   no(/write it as/, list + '@@||fake.example^$document\n');
   no(/belongs in the scam section/, list.replace('! ==================== 2.', scam('fake.example') + '! ==================== 2.'));
+});
+test('no filter blocks the whole of a very well-known site or of an ending', () => {
+  for (const line of ['||google.com^', '||www.google.com^', '||google.com', '||google.com/', '||google.com^*', '||Google.com^$third-party', '||accounts.google.com^$script',
+    '||my.gov.ge^', '||com.ge^', '||github.io^$third-party', '||ge^', '||com^$popup', '||tbcbank.ge^$domain=~news.ge']) no(/blocks far more than ads/, list + line + '\n');
+  for (const line of ['||ads.google.com^', '||google.com/ads/', '||google.com^$domain=news.ge', '||mygoogle.com^', '||shop.com.ge^', '@@||google.com^']) ok(list + line + '\n');
+});
+test('no scriptlets, and no exceptions to those of other lists', () => {
+  for (const line of ['news.ge##+js(set, a, true)', 'news.ge#@#+js()', '#@#+js(set, a, true)']) no(/only works in some blockers/, list + line + '\n');
 });
 test('one change adds a handful of scam sites, not hundreds', () => {
   const many = n => dated(list, '2026.12.22.4', '22 Dec 2026') + Array.from({ length: n }, (_, i) => scam(`shop-${i}.example`)).join('');
