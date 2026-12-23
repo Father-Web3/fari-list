@@ -39,6 +39,8 @@
     ["https://em.kinoflix.tv/flixtime_banner_ka.html", "sub_frame", "https://em.kinoflix.tv/play"],
     ["https://embed.filmx.cc/flixtime_banner_ka.html", "sub_frame", "https://embed.filmx.cc/player"],
     ["https://cdn.croconet.cam/v3/uploads/zip_ads/zip_1776887491_69e926c34e8089.96790679/new-ad-georgia/index.html", "sub_frame", "https://embed.croconet.cam/1002"],
+    ["https://storage.croco.cam/ads/cross-platform.mp4", "media", "https://embed.croconet.cam/1002"],
+    ["https://storage.croco.cam/ads/crocoshop_welcome.mp4", "media", "https://embed.croconet.cam/1002"],
     ["https://animetv.ge/uploads/atv2025/banner2.webp", "image", "https://animetv.ge/"],
     ["https://video.ambebi.ge/preroll/palitravideoprom.mp4", "media", "https://amindi.ge/ka/"],
     ["https://advertlinege.adocean.pl/files/js/ado.js", "script", "https://www.ambebi.ge/"],
