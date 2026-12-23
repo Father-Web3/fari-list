@@ -55,8 +55,10 @@ test('$document is for one scam site, in its section, next to its own filter', (
 });
 test('no filter blocks the whole of a very well-known site or of an ending', () => {
   for (const line of ['||google.com^', '||www.google.com^', '||google.com', '||google.com/', '||google.com^*', '||Google.com^$third-party', '||accounts.google.com^$script',
+    '|https://google.com^', '|http://www.google.com/', '://google.com^', '*://facebook.com^', 'google.com^', '||mail.google.com^', '||docs.google.com^$script',
     '||my.gov.ge^', '||com.ge^', '||github.io^$third-party', '||ge^', '||com^$popup', '||tbcbank.ge^$domain=~news.ge']) no(/blocks far more than ads/, list + line + '\n');
-  for (const line of ['||ads.google.com^', '||google.com/ads/', '||google.com^$domain=news.ge', '||mygoogle.com^', '||shop.com.ge^', '@@||google.com^']) ok(list + line + '\n');
+  for (const line of ['##div', '##*', '##IFRAME']) no(/hides far more than ads/, list + line + '\n');
+  for (const line of ['news.ge##aside', '##.ad-banner', '##div[id^="ad-"]', '/ads.js^', '|https://google.com/ads/', '||ads.google.com^', '||google.com/ads/', '||google.com^$domain=news.ge', '||mygoogle.com^', '||shop.com.ge^', '@@||google.com^']) ok(list + line + '\n');
 });
 test('no scriptlets, and no exceptions to those of other lists', () => {
   for (const line of ['news.ge##+js(set, a, true)', 'news.ge#@#+js()', '#@#+js(set, a, true)']) no(/only works in some blockers/, list + line + '\n');
