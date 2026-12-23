@@ -18,9 +18,13 @@ const endings = new Set(['com.ge', 'cyb.ge', 'edu.ge', 'gov.ge', 'llc.ge', 'net.
 // www. and m. are the same site.
 const tooBroad = host => endings.has(host) || host.endsWith('.gov.ge') ||
   wellKnown.some(site => site === host.replace(/^(?:www|m)\./, '') || site.endsWith('.' + host));
-// The host that a filter blocks as a whole, on every page or on all but a few.
+// Parts of the well-known sites that are services of their own. In the scam
+// section one page of them can be named, but no filter may block all of one.
+const services = ['mail', 'docs', 'drive', 'maps', 'translate', 'calendar', 'meet', 'photos', 'play', 'sites'].map(name => name + '.google.com');
+// The host that a filter blocks as a whole, on every page or on all but a few,
+// however its start is written: ||host, |https://host, ://host or host alone.
 function wholeHost(rule) {
-  const [, host, options = ''] = /^\|\|([a-z\d.-]+?)\.?[\^/|*]*(?:\$(.*))?$/i.exec(rule) ?? [];
+  const [, host, options = ''] = /^\|{0,2}(?:[a-z*]*:?\/\/)?((?:[a-z\d-]+\.)*[a-z\d-]+)\.?[\^/|*]*(?:\$(.*))?$/i.exec(rule) ?? [];
   const pages = /(?:^|,)domain=([^,]*)/.exec(options)?.[1].split('|');
   return pages?.some(page => !page.startsWith('~')) ? undefined : host?.toLowerCase();
 }
@@ -61,7 +65,9 @@ export function checkLines(list, before = '', now = Date.now()) {
     if (/:has-text\(|:upward\(|#@?#\+js\(|#\$#|\$\$/.test(rule)) problems.push(`only works in some blockers: ${rule}`);
     const host = wholeHost(rule);
     // A top-level ending such as ge has no dot.
-    if (host && (tooBroad(host) || !host.includes('.'))) problems.push(`blocks far more than ads: ${rule}`);
+    if (host && (tooBroad(host) || services.includes(host) || !host.includes('.') && rule.startsWith('||'))) problems.push(`blocks far more than ads: ${rule}`);
+    // A hiding filter for every site that names only a tag, or everything.
+    if (/^##(?:\*|[a-z][a-z\d]*)$/i.test(rule)) problems.push(`hides far more than ads: ${rule}`);
   }
 
   // $document stops visits to a whole site, so it has a place and a form.
