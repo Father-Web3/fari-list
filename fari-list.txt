@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.23.1
-! Last modified: 23 Dec 2026
+! Version: 2026.12.24.1
+! Last modified: 24 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
 ! Issues: https://github.com/Father-Web3/fari-list/issues
@@ -100,6 +100,13 @@ geofilms.net,kinolab.cc,kinolab.net##a[href*="slotebi.co"]
 geofilms.net##.baner-adis-1
 geofilms.net##.baner-1
 kinolab.cc,kinolab.net##.c-baner-1
+! ----- geosaitebi -----
+||geosaitebi.*/upload/banner/
+geosaitebi.ai,geosaitebi.*##.ad-catfish
+geosaitebi.ai,geosaitebi.*##.avc-asv
+geosaitebi.ai,geosaitebi.*##a[href*="slotebi.co"]
+! Casino show listed among the films
+geosaitebi.ai,geosaitebi.*##[class*="cturl-"]:has(a[href*="asvla-show"])
 ! ----- other movie sites -----
 mykino.cc##.promo-banner
 muvi.ge##.sn-ad-wrap
@@ -115,6 +122,9 @@ muvi.ge##.sn-ad-wrap
 ||ftp.kinolab.cc/ads/
 ||cdn.gaaxmovane.cc/file/*/ADS/
 ||srulad.net/preroll/
+||geosaitebi.*/upload/preroll/
+! Banner over the film
+||geosaitebi.*/rolls/
 ! Adjaranet: the video ad, whatever the site's current address is
 /dublito_preroll_$media
 /expresslombard-v*.mp4$media
@@ -136,6 +146,10 @@ muvi.ge##.sn-ad-wrap
 ||kmnts.com^
 ||luugy.com^
 /sw-check-permissions-$script,~third-party
+! Two scripts in the vidsrc player that open ad tabs, seen on chaujeqi.net. The
+! second one changes its address, but always ends in the same number.
+||vidsrc.sh/*.js?_=$script
+/131608|$script,third-party
 ! uyure.net: pop-up window that opens an ad tab when closed
 uyure.net###vexaAccessLayer84
 ! uyure.net locks the page if this test file is blocked. It holds no ad.
