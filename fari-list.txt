@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.24.2
+! Version: 2026.12.24.3
 ! Last modified: 24 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
@@ -152,6 +152,8 @@ muvi.ge##.sn-ad-wrap
 ! Banners and video ads inside the croconet player. The films are on storage.croco.cam too
 ||cdn.croconet.cam/*/zip_ads/
 ||storage.croco.cam/ads/
+! Box of the banner shown when a film is paused. Its close button stayed behind
+croconet.cam##div:has(> div > button[aria-label="Close ad banner"])
 ||mondostudio.net/engine/modules/player/pre/
 ||mondostudio.net/engine/modules/player/rol/amindi.xml
 ||rek.saitebi.org/ambs/
