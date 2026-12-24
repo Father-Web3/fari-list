@@ -69,7 +69,16 @@
     ["https://widget.cryptal.com/?theme=light", "sub_frame", "https://bm.ge/"],
     ["https://widget.bitanica.com/", "sub_frame", "https://primetime.ge/"],
     ["https://new.hotsale.ge/new_dev/", "sub_frame", "https://amindi.ge/ka/"],
-    ["https://d1hedpmorgly0j.cloudfront.net/banner/49e515c1-73f1-41d2-95f1-3ec4d2b8013a.jpg", "image", "https://www.cv.ge/"]
+    ["https://d1hedpmorgly0j.cloudfront.net/banner/49e515c1-73f1-41d2-95f1-3ec4d2b8013a.jpg", "image", "https://www.cv.ge/"],
+    ["https://www.home.ge/files/banners/08-2024/b203/banner_1724928456500542314.png", "image", "https://www.home.ge/"],
+    ["https://www.auto.ge/files/banners/11-2021/b138/banner_1638196829564992038.png", "image", "https://www.auto.ge/"],
+    ["https://www.shop.ge/files/banners/12-2026/b108/banner_17979331141319751275.jpg", "image", "https://www.shop.ge/"],
+    ["https://fonts.ge/adframe/b1", "sub_frame", "https://fonts.ge/"],
+    ["https://r7.adstag0102.xyz/code/video-steam/?id=91&vast=3&channel1=animax.ge", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
+    ["https://yandex.ru/ads/adfox/12359998/getCode?p1=dgemf&p2=jjsh", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
+    ["https://yandex.ru/adfox/264110/getCode?p1=cujjg&p2=fwxi", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
+    ["https://smoothpre.com/assets/jquery/ev-player.js?type=mainstream&u=39775&v=20261201102434", "script", "https://smoothpre.com/embed/kw9fofncvw4e"],
+    ["https://callistanise.com/assets/jquery/ev-static.js?type=mainstream", "script", "https://callistanise.com/v/lnch495azlzl"]
   ],
   "allow": [
     ["https://cdn.kaifilmebi.cc/file/kinolabmedia/movies/film/master.m3u8", "xmlhttprequest", "https://kinolab.cc/8396-film.html"],
@@ -119,6 +128,18 @@
     ["https://hotsale.ge/", "main_frame", "https://hotsale.ge/"],
     ["https://d1hedpmorgly0j.cloudfront.net/logo/50268/8a1be056-8623-4525-8f8a-86ad8b48d811.jpg", "image", "https://www.cv.ge/"],
     ["https://reportiori.ge/wp-content/uploads/2022/05/qartuli_azri.png", "image", "https://reportiori.ge/"],
-    ["https://www.tradingview-widget.com/embed-widget/market-overview/", "sub_frame", "https://bm.ge/"]
+    ["https://www.tradingview-widget.com/embed-widget/market-overview/", "sub_frame", "https://bm.ge/"],
+    ["https://fra1.digitaloceanspaces.com/www.home.ge-64ba20c525688/listings/11-2026/ad430823/beri-gabriel-sal-1140428904.webp", "image", "https://www.home.ge/"],
+    ["https://www.shop.ge/files/05-2025/ad1276093/listing-893811475.png", "image", "https://www.shop.ge/"],
+    ["https://www.shop.ge/files/banners-archive/logo.png", "image", "https://www.shop.ge/"],
+    ["https://mixgeo.ge/uploads/posts/2026-10/f99d43ab74_1130x.webp", "image", "https://mixgeo.ge/"],
+    ["https://fonts.ge/assets/logo.png", "image", "https://fonts.ge/"],
+    ["https://fsst.online/embed/1050722/", "sub_frame", "https://animax.ge/"],
+    ["https://www.incvideo1.online/get_file/5/15c3ae5e/1050000/1050722/1050722_360p.mp4/", "media", "https://incvideo1.online/embed/1050722/"],
+    ["https://fembed.co/embed/lK-O2brULn_JM", "sub_frame", "https://animax.ge/"],
+    ["https://vdohls.com/lK-O2brULn_JM/playlist.m3u8", "xmlhttprequest", "https://fembed.co/embed/lK-O2brULn_JM"],
+    ["https://yandex.ru/search/?text=animax", "main_frame", "https://yandex.ru/"],
+    ["https://smoothpre.com/player/jw8/jwplayer.js", "script", "https://smoothpre.com/embed/kw9fofncvw4e"],
+    ["https://smoothpre.com/js/jquery.min.js", "script", "https://smoothpre.com/embed/kw9fofncvw4e"]
   ]
 }
