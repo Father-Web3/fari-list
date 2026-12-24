@@ -65,7 +65,11 @@
     ["https://example.ge/reklama/banners/a.jpg", "image", "https://example.ge/"],
     ["https://example.ge/reklama/popup/a", "popup", "https://example.ge/"],
     ["https://gpost-ge.ink/", "main_frame", "https://gpost-ge.ink/"],
-    ["https://bankofgeorgiainvestments.shop/", "main_frame", "https://bankofgeorgiainvestments.shop/"]
+    ["https://bankofgeorgiainvestments.shop/", "main_frame", "https://bankofgeorgiainvestments.shop/"],
+    ["https://widget.cryptal.com/?theme=light", "sub_frame", "https://bm.ge/"],
+    ["https://widget.bitanica.com/", "sub_frame", "https://primetime.ge/"],
+    ["https://new.hotsale.ge/new_dev/", "sub_frame", "https://amindi.ge/ka/"],
+    ["https://d1hedpmorgly0j.cloudfront.net/banner/49e515c1-73f1-41d2-95f1-3ec4d2b8013a.jpg", "image", "https://www.cv.ge/"]
   ],
   "allow": [
     ["https://cdn.kaifilmebi.cc/file/kinolabmedia/movies/film/master.m3u8", "xmlhttprequest", "https://kinolab.cc/8396-film.html"],
@@ -110,6 +114,11 @@
     ["https://tbcbank.ge/", "main_frame", "https://tbcbank.ge/"],
     ["https://klubik.ge/", "main_frame", "https://klubik.ge/"],
     ["https://adword.ge/", "main_frame", "https://adword.ge/"],
-    ["https://asvla.com/", "main_frame", "https://asvla.com/"]
+    ["https://asvla.com/", "main_frame", "https://asvla.com/"],
+    ["https://widget.cryptal.com/", "main_frame", "https://widget.cryptal.com/"],
+    ["https://hotsale.ge/", "main_frame", "https://hotsale.ge/"],
+    ["https://d1hedpmorgly0j.cloudfront.net/logo/50268/8a1be056-8623-4525-8f8a-86ad8b48d811.jpg", "image", "https://www.cv.ge/"],
+    ["https://reportiori.ge/wp-content/uploads/2022/05/qartuli_azri.png", "image", "https://reportiori.ge/"],
+    ["https://www.tradingview-widget.com/embed-widget/market-overview/", "sub_frame", "https://bm.ge/"]
   ]
 }

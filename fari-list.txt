@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.24.1
+! Version: 2026.12.24.2
 ! Last modified: 24 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
@@ -24,6 +24,12 @@
 ||cdn.7kprtners.com^
 ! Video ad server used by the kinoflix and filmx players
 ||static-cdn.xyz^$third-party
+! Price strips that advertise crypto exchanges, on bm.ge, commersant.ge, fortuna.ge,
+! metronome.ge and primetime.ge
+||widget.cryptal.com^$subdocument,third-party
+||widget.bitanica.com^$subdocument,third-party
+! Box of Hotsale offers on amindi.ge and kvirispalitra.ge
+||new.hotsale.ge/new_dev/$subdocument,third-party
 !
 ! ==================== 2. Ads on ordinary sites ====================
 ! ----- every .ge site: ad boxes and files with "reklama" in the name -----
@@ -41,6 +47,10 @@ ge##[id^="reklama_"]:not(body)
 ! Empty AdOcean boxes left behind once the ad is blocked
 ##[id^="adoceanadvertlinege"]
 ##[id^="adoceanport80ge"]
+! Empty boxes left behind by the price strips and the Hotsale offers
+ge##iframe[src^="https://widget.cryptal.com"]
+ge##.bitanica-iframe-wrapper
+ge##.hotsale-container
 ! ----- news and TV -----
 ambebi.ge##.bannerblock
 ambebi.ge##.centerbannerblock
@@ -61,6 +71,15 @@ marketer.ge##.widget_wp-bannerize-widget
 ||newposts.ge/assets/images/web/psp.png
 newposts.ge##.sidebar a[href^="https://easypost.ge"]
 newposts.ge##.sidebar a[href^="https://psp.ge/"]
+frontnews.ge##a:has(> img[alt="Advertisement"])
+metronome.ge##.header__banner
+! Clinic banner and pop-up
+metronome.ge##.code-block:has(a[href*="utm_source=Metronome"])
+primetime.ge##a[href*="crystalsport.ge"]
+! Ad places only. The same plugin also shows the site's own logo
+reportiori.ge###banner210
+reportiori.ge###leaderboard
+reportiori.ge##[id="325"]
 ! ----- classifieds, jobs, directories, forum -----
 myauto.ge,myhome.ge,mymarket.ge##div[id^="ado-"]
 ss.ge##.B1Banner
@@ -69,8 +88,8 @@ ss.ge##.FooterBanner
 ss.ge##.H1Banner
 ||jobs.ge/data/banners/
 jobs.ge##.AdBanner
-||d1hedpmorgly0j.cloudfront.net/banner/$image,domain=hr.ge
-hr.ge##app-banner
+||d1hedpmorgly0j.cloudfront.net/banner/$image,domain=cv.ge|hr.ge
+cv.ge,hr.ge##app-banner
 08.ge##a[href*="utm_medium=08.ge"]
 ||forum.ge/trash/aversi/$image
 forum.ge###guestads
