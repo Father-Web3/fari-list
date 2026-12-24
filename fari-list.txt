@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.24.5
+! Version: 2026.12.24.6
 ! Last modified: 24 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
@@ -17,10 +17,12 @@
 ||openx.palitra.ge^
 ||ads.netgazeti.ge^
 ||banners.myads.ge^
-! Casino ads used across the movie sites
-||asvla.com^$third-party
-||asvla.com^$popup,third-party
-||asvla.tv^$third-party
+! Casino ads on other websites. The casinos' own websites stay open: these rules
+! leave their pages, payments and ordinary links alone.
+||asvla.com^$image,media,third-party
+||asvla.tv^$image,media,third-party
+||asvla.com/*utm_medium=banner$popup,third-party
+||bms.adjarabet.com/BMS/$subdocument,third-party,domain=~adjarabet.am|~adjarabet.com
 ||cdn.7kprtners.com^
 ! Video ad server used by the kinoflix and filmx players
 ||static-cdn.xyz^$third-party
@@ -44,6 +46,9 @@ ge##[id^="reklama_"]:not(body)
 /reklama/ads.js$script,domain=ge
 /reklama/banners/*$image,domain=ge
 /reklama/popup/*$popup,domain=ge
+! Pictures and videos that link to a casino. redpoint.ge shows casinos as its clients
+ge,adjaranet.*,geofilms.net,geosaitebi.*,kinolab.cc,kinolab.net,mykadri.*,mykino.cc,slotebi.co,televiziebi.tv,~adjarabet.ge,~ambassadoribet.ge,~asvla.ge,~betlive.ge,~betsson.ge,~crocobet.ge,~crocoslots.ge,~crystalbet.ge,~europebet.ge,~leaderbet.ge,~lider-bet.ge,~redpoint.ge##a:is([href*="adjarabet.com"], [href*="ambassadoribet.com"], [href*="asvla.com"], [href*="asvla.tv"], [href*="betlive.com"], [href*="crocobet.com"], [href*="crocoslots.com"], [href*="crystalbet.com"], [href*="europebet.com"], [href*="ge.betsson.com"], [href*="leaderbet.com"], [href*="lider-bet.com"]):has(img, video)
+ge##iframe[src*="//bms.adjarabet.com/"]
 ! Empty AdOcean boxes left behind once the ad is blocked
 ##[id^="adoceanadvertlinege"]
 ##[id^="adoceanport80ge"]
