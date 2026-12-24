@@ -77,6 +77,8 @@
     ["https://r7.adstag0102.xyz/code/video-steam/?id=91&vast=3&channel1=animax.ge", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
     ["https://yandex.ru/ads/adfox/12359998/getCode?p1=dgemf&p2=jjsh", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
     ["https://yandex.ru/adfox/264110/getCode?p1=cujjg&p2=fwxi", "xmlhttprequest", "https://incvideo1.online/embed/1050722/"],
+    ["https://bms.adjarabet.com/BMS/bms.php?i=90", "sub_frame", "https://acm.ge/"],
+    ["https://asvla.com/banners/728x90.webp", "image", "https://slotebi.co/"],
     ["https://cnews.ge/storage/ads/nxKkWAVjcAd0rQqJiUrSrs3rSBUoRu7gAud8rHKv.png", "image", "https://cnews.ge/"],
     ["https://smoothpre.com/assets/jquery/ev-player.js?type=mainstream&u=39775&v=20261201102434", "script", "https://smoothpre.com/embed/kw9fofncvw4e"],
     ["https://callistanise.com/assets/jquery/ev-static.js?type=mainstream", "script", "https://callistanise.com/v/lnch495azlzl"]
@@ -140,6 +142,10 @@
     ["https://fembed.co/embed/lK-O2brULn_JM", "sub_frame", "https://animax.ge/"],
     ["https://vdohls.com/lK-O2brULn_JM/playlist.m3u8", "xmlhttprequest", "https://fembed.co/embed/lK-O2brULn_JM"],
     ["https://yandex.ru/search/?text=animax", "main_frame", "https://yandex.ru/"],
+    ["https://asvla.com/payment/return", "sub_frame", "https://bank.example/"],
+    ["https://asvla.com/assets/app.js", "script", "https://asvla.com/"],
+    ["https://bms.adjarabet.com/BMS/bms.php?i=90", "sub_frame", "https://www.adjarabet.com/ka"],
+    ["https://crocobet.com/", "main_frame", "https://rugby.ge/"],
     ["https://cnews.ge/storage/posts/photo.jpg", "image", "https://cnews.ge/"],
     ["https://smoothpre.com/player/jw8/jwplayer.js", "script", "https://smoothpre.com/embed/kw9fofncvw4e"],
     ["https://smoothpre.com/js/jquery.min.js", "script", "https://smoothpre.com/embed/kw9fofncvw4e"]
