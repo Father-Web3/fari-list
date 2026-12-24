@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.24.4
+! Version: 2026.12.24.5
 ! Last modified: 24 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
@@ -80,6 +80,19 @@ primetime.ge##a[href*="crystalsport.ge"]
 reportiori.ge###banner210
 reportiori.ge###leaderboard
 reportiori.ge##[id="325"]
+! Banner places on more news sites
+||cnews.ge/storage/ads/$image,domain=cnews.ge
+cnews.ge##a:has(img[src*="/storage/ads/"])
+cryptonews.ge##.advert-widget-slot
+euronewsgeorgia.com##.banner-default
+for.ge##.homepage-ad-section
+janmrtelobainfo.ge##.advert-top_wrapper
+janmrtelobainfo.ge##.bottom-adverts
+multimedia.ge##.mn-ad-banner
+multimedia.ge##.widget_media_image:has(a[href*="geonintex.ge"])
+news.ge##.sponsored-section
+spnews.io##section[class$="_advertisement"]
+spnews.io##aside:has(> a[class$="_creative"])
 ! ----- classifieds, jobs, directories, forum -----
 myauto.ge,myhome.ge,mymarket.ge##div[id^="ado-"]
 ss.ge##.B1Banner
@@ -102,11 +115,45 @@ auto.ge,home.ge,shop.ge##.content_block.banners
 ! Banner slot, then the box and label left around it
 ||fonts.ge/adframe/b1^$subdocument,domain=fonts.ge
 fonts.ge##.ad:has(> .ad-label)
+! Banner places on more directories and classifieds
+autohub.ge##.main-banner
+compania.ge##section:has(a[href*="utm_medium=banner"])
+masteron.ge##.content-banner
+masteron.ge##.advert1-banner
+priceshub.ge###adbanner
+saitebi.net##.header__banner
+saitebi.online###left-banner > *
+saitebi.online###right-banner > *
+saitebi.online##figure:has(a[href*="//go.avia.ge/"])
+saitebi.online##figure:has(a[href*="//tiny.cc/"])
+saitebia.com##.saitebia-side-ad
+shr.ge##.container > .ads
+videojarimebi.ge##div:has(> div > .product-ad-track)
 ! ----- sport and lifestyle -----
 ||worldsport.ge/img/banners/
 worldsport.ge##a[href*="/adv.php"]
 gemrielia.ge##.mob-ad-h1
 gemrielia.ge##.rekl-link
+! Banner places on more hobby, school and family sites
+acm.ge##.home-reklama-1
+acm.ge##.home-reklama-2
+hodaara.ge##.tavi-reklama-1
+hodaara.ge##.tavi-reklama-2
+hodaara.ge##.sveti-reklama-1
+kids.ge###ad-T1
+kids.ge###ad-R1
+kids.ge###ad-R2
+mcvane.ge##.ad-main-wrapper
+mcvane.ge##.banner_300
+petrolhead.ge##.ph-adband
+petrolhead.ge##.ph-adbox
+petrolhead.ge##.ph-adpair
+say.ge##.cw-ad
+slotebi.co##.reklama-1
+slotebi.co##.reklama-2
+testebi.ge##.sidebar-ad-sticky
+wignebi.ge##.wig-ad-sticky
+zmna.ge##[class*="ad_box__"]
 !
 ! ==================== 3. Movie sites ====================
 ! ----- mykadri -----
@@ -140,6 +187,9 @@ mykino.cc##.promo-banner
 muvi.ge##.sn-ad-wrap
 ||animetv.ge/uploads/atv2025/banner
 ||mondostudio.net/uploads/pc/ambs/*.webp
+! Casino banners
+adjaranet.ai##.avc-asv
+televiziebi.tv##.ads-baneri-2
 !
 ! ==================== 4. Video ads before and during films ====================
 ||mykadri.*/preroll/
