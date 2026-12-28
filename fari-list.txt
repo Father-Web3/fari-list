@@ -1,8 +1,8 @@
 [Adblock Plus 2.0]
 ! Title: 🇬🇪 Fari List (ქართული ფილტრი)
 ! Description: Ads, video ads, pop-ups, trackers and scam sites on Georgian websites. Use it together with EasyList and EasyPrivacy.
-! Version: 2026.12.24.6
-! Last modified: 24 Dec 2026
+! Version: 2026.12.28.1
+! Last modified: 28 Dec 2026
 ! Expires: 2 days (update frequency)
 ! Homepage: https://github.com/Father-Web3/fari-list
 ! Issues: https://github.com/Father-Web3/fari-list/issues
@@ -213,6 +213,8 @@ televiziebi.tv##.ads-baneri-2
 /expresslombard-v*.mp4$media
 ! Banner shown when a film is paused in the kinoflix and filmx players
 /flixtime_banner_$subdocument
+! Its empty box and close button stayed behind on ge.movie and gemovie.tv
+filmx.cc,kinoflix.tv##.flixtime-pause-overlay
 ! Banners and video ads inside the croconet player. The films are on storage.croco.cam too
 ||cdn.croconet.cam/*/zip_ads/
 ||storage.croco.cam/ads/
